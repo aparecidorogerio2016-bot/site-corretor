@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Painel da Imobiliária</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+<style>
+:root{--az:#16202e;--vd:#1f9d55;--vm:#c0392b;--bg:#f7f4ee;--t:#2b2f36;--m:#6b7280;--l:#e3dccd}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t)}
+header{background:var(--az);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;position:sticky;top:0;z-index:5}
+main{max-width:860px;margin:0 auto;padding:18px}h1{font-size:1.5rem;margin:.6rem 0}.m{color:var(--m)}.er{color:var(--vm);min-height:1.4em}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:.8rem 1.1rem;min-height:48px}
+.b1{background:var(--az);color:#fff;font-weight:600}.g{background:var(--vd)}.b2{background:#fff;border:1px solid var(--l);color:var(--t)}.vm{color:var(--vm)}.rd{background:var(--vm);color:#fff;font-weight:600}
+.big{width:100%;font-size:1.15rem;padding:1.1rem}
+input,select,textarea{width:100%;font:inherit;padding:.8rem;border:1px solid #cfc6b2;border-radius:10px;background:#fff;margin-top:.3rem}
+label{display:block;margin:.9rem 0;font-weight:600}label.ck{display:flex;gap:.6rem;align-items:center;font-weight:400}label.ck input{width:24px;height:24px;margin:0}
+.box{max-width:420px;margin:8vh auto;background:#fff;padding:26px;border-radius:14px;box-shadow:0 8px 30px #0001}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.abas button{background:#fff;border:1px solid var(--l);padding:.6rem .9rem;min-height:44px}.abas .on{background:var(--az);color:#fff}
+.cd{display:grid;grid-template-columns:110px 1fr;gap:12px;background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px;margin:12px 0}
+.cd img{width:110px;height:84px;object-fit:cover;border-radius:8px;background:var(--l)}.ac{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.ac button{flex:1;min-width:110px}
+.st{display:inline-block;font-size:.8rem;padding:.1rem .6rem;border-radius:99px;background:var(--l)}.st.publicado{background:#d6f1e1;color:#146c3a}.st.rascunho{background:#fdf0c9;color:#8a6200}.st.arquivado{background:#e6e6e6}
+.bar{height:10px;background:var(--l);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--vd)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0}.op{display:flex;gap:8px}.op button{flex:1;background:#fff;border:2px solid var(--l)}.op .on{border-color:var(--vd);background:#e9f7ef;font-weight:700}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bn3{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 12px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}.ft{position:relative;background:#fff;border:1px solid var(--l);border-radius:10px;overflow:hidden}
+.ft img{width:100%;height:110px;object-fit:cover;display:block}.ft div{display:flex}.ft div button{flex:1;min-height:40px;padding:0;border-radius:0;background:#fff;border-top:1px solid var(--l)}
+.cp{position:absolute;top:6px;left:6px;background:var(--vd);color:#fff;font-size:.75rem;padding:.1rem .5rem;border-radius:99px}
+.up{display:block;text-align:center;background:#fff;border:2px dashed #b9ad90;border-radius:12px;padding:1.4rem;cursor:pointer}.rv{background:#fff;border:1px solid var(--l);border-radius:12px;padding:6px 16px}
+.md{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20}.md>div{background:#fff;padding:24px;border-radius:14px;max-width:420px;width:92%}.md .nav{margin:16px 0 0}.md .nav button{flex:1}
+.tt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--az);color:#fff;padding:.9rem 1.3rem;border-radius:12px;z-index:30;max-width:92%}.tt.x{background:var(--vm)}
+</style></head><body><div id="app"></div>
+<script>
+const sb=supabase.createClient("https://aczjmdqojgztosfsrzyf.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjemptZHFvamd6dG9zZnNyenlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NzE2MjMsImV4cCI6MjExMzU0NzYyM30.2WDn84IRxsSBqlc8z_-tGNraS6eM59oXhnlCQBsCA5Y");
+const $=s=>document.querySelector(s),app=$("#app"),G=id=>document.getElementById(id),B="fotos-imoveis";
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BEN=["Piscina","Churrasqueira","Área gourmet","Suíte","Cozinha planejada","Armários embutidos","Ar-condicionado","Varanda","Quintal","Jardim","Garagem coberta","Portaria 24h","Condomínio fechado","Academia","Salão de festas","Lavanderia","Aceita financiamento","Escritura em dia"];
+const FIN={venda:"Venda",aluguel:"Aluguel",terreno:"Terreno"},ST={publicado:"Publicado",rascunho:"Rascunho",arquivado:"Arquivado"},PASSOS=["O básico","Valores e medidas","Fotos","Descrição e benefícios","Revisar e publicar"];
+let cats=[],lista=[],aba="todos",busca="",E={},passo=1,fotos=[],removidas=[];
+const brl=v=>v==null?"":Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const fmt=v=>v==null?"":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const mask=el=>{el.value=fmt(parseInt(el.value.replace(/\D/g,"")||"0")/100)};
+const num=s=>parseInt(String(s).replace(/\D/g,"")||"0")/100;
+function tela(h){app.innerHTML=h}
+function toast(t,ok=1){const d=document.createElement("div");d.className="tt"+(ok?"":" x");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
+function confirmar(tit,txt,btn,cor){return new Promise(r=>{const d=document.createElement("div");d.className="md";d.innerHTML=`<div><h2>${tit}</h2><p>${txt}</p><div class="nav"><button class="b1 g" id="n">Cancelar</button><button class="b2 ${cor||""}" id="s">${btn}</button></div></div>`;document.body.appendChild(d);d.querySelector("#n").onclick=()=>{d.remove();r(0)};d.querySelector("#s").onclick=()=>{d.remove();r(1)}})}
+function ocupado(t){let d=G("oc");if(!d){d=document.createElement("div");d.id="oc";d.className="md";document.body.appendChild(d)}d.innerHTML=`<div><h2>⏳ Aguarde…</h2><p>${t}</p></div>`}
+function livre(){G("oc")?.remove()}
+const topo=()=>`<header><b>🏠 Painel da Imobiliária</b><button class="b2" onclick="sair()">Sair</button></header>`;
+
+/* ---------- entrar ---------- */
+function login(msg=""){tela(`<div class="box"><h1>Entrar no painel</h1><p class="m">Use o e-mail e a senha do administrador.</p><form onsubmit="return fazLogin(event)"><label>E-mail<input id="em" type="email" required autocomplete="username"></label><label>Senha<input id="sn" type="password" required autocomplete="current-password"></label><p class="er">${msg}</p><button class="b1 g big">Entrar</button></form></div>`)}
+async function fazLogin(ev){ev.preventDefault();const{error}=await sb.auth.signInWithPassword({email:G("em").value.trim(),password:G("sn").value});if(error){console.error(error);login(/fetch|network/i.test(error.message)?"Não consegui conectar ao servidor. Verifique a internet e tente de novo.":"E-mail ou senha incorretos. Tente de novo.");return false}entrar();return false}
+async function entrar(){const{data}=await sb.from("perfis").select("papel").maybeSingle();if(!data){await sb.auth.signOut();return login("Esta conta não tem permissão para usar o painel.")}
+ cats=(await sb.from("categorias").select("id,nome").eq("ativo",true).order("nome")).data||[];listar()}
+async function sair(){await sb.auth.signOut();login()}
+
+/* ---------- lista ---------- */
+async function listar(){tela(topo()+`<main><p class="m">Carregando seus imóveis…</p></main>`);
+ const{data,error}=await sb.from("imoveis").select("*,categorias(nome),imovel_fotos(id,url,caminho,ordem)").order("atualizado_em",{ascending:false});
+ if(error)return toast("Não foi possível carregar. Atualize a página.",0);lista=data;desenhar()}
+const visiveis=()=>lista.filter(i=>(aba=="todos"||i.status==aba)&&i.titulo.toLowerCase().includes(busca.toLowerCase()));
+function desenhar(){const n=s=>s=="todos"?lista.length:lista.filter(i=>i.status==s).length;
+ tela(topo()+`<main><button class="b1 g big" onclick="novo()">+ Cadastrar novo imóvel</button><div class="abas">${[["todos","Todos"],["publicado","Publicados"],["rascunho","Rascunhos"],["arquivado","Arquivados"]].map(a=>`<button class="${aba==a[0]?"on":""}" onclick="aba='${a[0]}';desenhar()">${a[1]} (${n(a[0])})</button>`).join("")}</div><input placeholder="🔍 Buscar pelo nome do imóvel" value="${e(busca)}" oninput="busca=this.value;G('ls').innerHTML=cards()"><div id="ls">${cards()}</div></main>`)}
+function cards(){const v=visiveis();if(!v.length)return`<p class="m" style="text-align:center;padding:30px 0">Nenhum imóvel aqui. Clique em “Cadastrar novo imóvel” para começar.</p>`;
+ return v.map(i=>{const f=[...(i.imovel_fotos||[])].sort((a,b)=>a.ordem-b.ordem)[0];
+ const bt=i.status=="publicado"?`<button class="b2" onclick="mudar('${i.id}','arquivado')">📦 Arquivar</button>`:`<button class="b2" onclick="mudar('${i.id}','publicado')">${i.status=="arquivado"?"↩ Reativar":"✔ Publicar"}</button>`;
+ return`<div class="cd"><img src="${f?f.url:"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt=""><div><b>${e(i.titulo)}</b><div class="m">${FIN[i.finalidade]} · ${e(i.categorias?.nome||"Sem categoria")} · ${i.preco_sob_consulta?"Sob consulta":brl(i.preco)||"Sem preço"}</div><span class="st ${i.status}">${ST[i.status]}</span>${i.destaque?' <span class="st">★ Destaque</span>':""}</div><div class="ac"><button class="b2" onclick="editar('${i.id}')">✏️ Editar</button>${bt}<button class="b2 vm" onclick="excluir('${i.id}')">🗑 Excluir</button></div></div>`}).join("")}
+async function mudar(id,st){if(st=="arquivado"&&!await confirmar("Arquivar este imóvel?","Ele sai do site, mas todos os dados ficam guardados. Você pode reativar quando quiser.","Sim, arquivar"))return;
+ const{error}=await sb.from("imoveis").update({status:st}).eq("id",id);if(error)return toast("Não deu certo. Tente de novo.",0);toast(st=="arquivado"?"Imóvel arquivado.":"Imóvel publicado no site!");listar()}
+async function excluir(id){if(!await confirmar("Excluir para sempre?","Isso apaga o imóvel e todas as fotos. Não dá para desfazer. Se tiver dúvida, escolha “Arquivar”.","Sim, excluir","rd"))return;
+ ocupado("Excluindo o imóvel…");const i=lista.find(x=>x.id==id),cs=(i.imovel_fotos||[]).map(f=>f.caminho);if(cs.length)await sb.storage.from(B).remove(cs);
+ const{error}=await sb.from("imoveis").delete().eq("id",id);livre();if(error)return toast("Não deu certo. Tente de novo.",0);toast("Imóvel excluído.");listar()}
+
+/* ---------- cadastro / edição ---------- */
+function novo(){E={finalidade:"venda",status:"rascunho",beneficios:[],preco_sob_consulta:false,mostrar_endereco:false,destaque:false};fotos=[];removidas=[];passo=1;form()}
+function editar(id){const i=lista.find(x=>x.id==id);E=JSON.parse(JSON.stringify(i));E.beneficios=E.beneficios||[];
+ fotos=[...(i.imovel_fotos||[])].sort((a,b)=>a.ordem-b.ordem).map(f=>({url:f.url,caminho:f.caminho}));removidas=[];passo=1;form()}
+async function cancelarForm(){if(await confirmar("Sair sem salvar?","O que você preencheu nesta tela será perdido.","Sim, sair"))listar()}
+function ler(){const v=id=>G(id)?.value;
+ if(passo==1){E.titulo=v("ti").trim();E.categoria_id=v("ca")?+v("ca"):null}
+ if(passo==2){E.preco_sob_consulta=G("sc").checked;E.preco=E.preco_sob_consulta?null:(num(v("pr"))||null);
+  ["area_m2","quartos","suites","banheiros","vagas"].forEach(k=>E[k]=v(k)===""?null:+v(k).replace(",","."));E.bairro=v("ba").trim();E.endereco=v("en").trim();E.mostrar_endereco=G("me").checked}
+ if(passo==4){E.descricao=v("de").trim();E.video_url=v("vi").trim();E.beneficios=[...document.querySelectorAll(".bn:checked")].map(x=>x.value)}}
+function ir(d){ler();if(d>0&&passo==1&&(!E.titulo))return toast("Escreva o título do imóvel para continuar.",0);
+ if(d>0&&passo==4&&E.video_url&&!/youtu|vimeo/i.test(E.video_url))return toast("Cole um link do YouTube ou do Vimeo.",0);passo+=d;form()}
+function form(){tela(topo()+`<main><button class="b2" onclick="cancelarForm()">← Voltar à lista</button><h1>${E.id?"Editar imóvel":"Cadastrar novo imóvel"}</h1><div class="bar"><i style="width:${passo*20}%"></i></div><p class="m">Passo ${passo} de 5: <b>${PASSOS[passo-1]}</b></p>${[p1,p2,p3,p4,p5][passo-1]()}<div class="nav">${passo>1?`<button class="b2" onclick="ir(-1)">← Voltar</button>`:"<span></span>"}${passo<5?`<button class="b1" onclick="ir(1)">Continuar →</button>`:""}</div></main>`)}
+const p1=()=>`<label>Título do imóvel<input id="ti" value="${e(E.titulo)}" placeholder="Ex.: Casa com piscina no centro"></label><p style="margin:.9rem 0 .3rem;font-weight:600">Este anúncio é de:</p><div class="op">${Object.entries(FIN).map(([k,v])=>`<button class="${E.finalidade==k?"on":""}" onclick="ler();E.finalidade='${k}';form()">${v}</button>`).join("")}</div><label>Categoria<select id="ca"><option value="">Escolha…</option>${cats.map(c=>`<option value="${c.id}" ${E.categoria_id==c.id?"selected":""}>${e(c.nome)}</option>`).join("")}</select></label>`;
+const p2=()=>`<label>${E.finalidade=="aluguel"?"Valor do aluguel por mês (R$)":"Preço (R$)"}<input id="pr" inputmode="numeric" placeholder="0,00" value="${fmt(E.preco)}" oninput="mask(this)"></label><label class="ck"><input type="checkbox" id="sc" ${E.preco_sob_consulta?"checked":""}> Mostrar “Preço sob consulta” no site</label><div class="dois"><label>Área (m²)<input id="area_m2" inputmode="decimal" value="${E.area_m2??""}"></label><label>Quartos<input id="quartos" type="number" min="0" value="${E.quartos??""}"></label><label>Suítes<input id="suites" type="number" min="0" value="${E.suites??""}"></label><label>Banheiros<input id="banheiros" type="number" min="0" value="${E.banheiros??""}"></label><label>Vagas de garagem<input id="vagas" type="number" min="0" value="${E.vagas??""}"></label><label>Bairro<input id="ba" value="${e(E.bairro)}"></label></div><label>Endereço (opcional)<input id="en" value="${e(E.endereco)}"></label><label class="ck"><input type="checkbox" id="me" ${E.mostrar_endereco?"checked":""}> Mostrar o endereço completo no site</label>`;
+const p3=()=>`<p class="m">A primeira foto é a capa do anúncio. Use as setas para mudar a ordem.</p><label class="up">📷 Toque aqui para escolher as fotos<input type="file" accept="image/*" multiple hidden onchange="addFotos(this.files)"></label><div class="fg">${fotos.map((f,k)=>`<div class="ft"><img src="${f.url}" alt="">${k?"":'<span class="cp">Capa</span>'}<div><button onclick="mov(${k},-1)">◀</button><button onclick="mov(${k},1)">▶</button><button class="vm" onclick="rem(${k})">✕</button></div></div>`).join("")}</div>${fotos.length?"":'<p class="m">Nenhuma foto ainda.</p>'}`;
+const p4=()=>{const todos=[...BEN,...E.beneficios.filter(b=>!BEN.includes(b))];return`<label>Descrição<textarea id="de" rows="7" placeholder="Conte os pontos fortes do imóvel…">${e(E.descricao)}</textarea></label><p style="font-weight:600;margin-bottom:.2rem">Benefícios (marque os que o imóvel tem)</p><div class="bn3">${todos.map(b=>`<label class="ck"><input class="bn" type="checkbox" value="${e(b)}" ${E.beneficios.includes(b)?"checked":""}> ${e(b)}</label>`).join("")}</div><div class="dois" style="align-items:end"><label>Outro benefício<input id="ob" placeholder="Ex.: Energia solar"></label><button class="b2" onclick="outro()">+ Adicionar</button></div><label>Link do vídeo (YouTube ou Vimeo, opcional)<input id="vi" value="${e(E.video_url)}" placeholder="https://www.youtube.com/watch?v=…"></label>`};
+function outro(){const v=G("ob").value.trim();ler();if(v&&!E.beneficios.includes(v))E.beneficios.push(v);form()}
+const p5=()=>{const nova=!E.id||E.status=="rascunho";return`<div class="rv"><p><b>${e(E.titulo||"(sem título)")}</b></p><p>${FIN[E.finalidade]} · ${e(cats.find(c=>c.id==E.categoria_id)?.nome||"Sem categoria")}</p><p>${E.preco_sob_consulta?"Preço sob consulta":brl(E.preco)||"Sem preço"} · ${fotos.length} foto(s)</p><p class="m">${(E.beneficios||[]).join(", ")||"Sem benefícios marcados"}</p></div><label class="ck" style="margin-top:14px"><input type="checkbox" ${E.destaque?"checked":""} onchange="E.destaque=this.checked"> Mostrar como destaque na tela inicial do site</label>${nova?`<button class="b1 g big" onclick="salvar('publicado')">✔ Publicar no site</button><button class="b2 big" style="margin-top:10px" onclick="salvar('rascunho')">Salvar como rascunho (não aparece no site)</button>`:`<button class="b1 g big" onclick="salvar('${E.status}')">💾 Salvar alterações</button>`}`};
+
+/* ---------- fotos ---------- */
+async function comprimir(f){const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,"image/jpeg",.82))}
+async function addFotos(fs){ocupado("Preparando as fotos…");for(const f of fs){try{const blob=await comprimir(f);fotos.push({blob,url:URL.createObjectURL(blob)})}catch(x){toast("Uma foto não pôde ser lida.",0)}}livre();form()}
+function mov(k,d){const j=k+d;if(j<0||j>=fotos.length)return;[fotos[k],fotos[j]]=[fotos[j],fotos[k]];form()}
+function rem(k){const f=fotos.splice(k,1)[0];if(f.caminho)removidas.push(f.caminho);form()}
+
+/* ---------- salvar ---------- */
+async function salvar(st){ler();if(!E.titulo){passo=1;form();return toast("Falta o título do imóvel.",0)}
+ try{const id=E.id||crypto.randomUUID();let n=0;const nv=fotos.filter(f=>f.blob);
+  for(const f of nv){ocupado(`Enviando foto ${++n} de ${nv.length}…`);const c=`${id}/${crypto.randomUUID()}.jpg`;
+   const{error}=await sb.storage.from(B).upload(c,f.blob,{contentType:"image/jpeg"});if(error)throw error;f.caminho=c;f.url=sb.storage.from(B).getPublicUrl(c).data.publicUrl;delete f.blob}
+  ocupado("Salvando os dados…");
+  const R={id,titulo:E.titulo,finalidade:E.finalidade,categoria_id:E.categoria_id??null,status:st,destaque:!!E.destaque,preco:E.preco??null,preco_sob_consulta:!!E.preco_sob_consulta,area_m2:E.area_m2??null,quartos:E.quartos??null,suites:E.suites??null,banheiros:E.banheiros??null,vagas:E.vagas??null,bairro:E.bairro||null,endereco:E.endereco||null,mostrar_endereco:!!E.mostrar_endereco,descricao:E.descricao||null,beneficios:E.beneficios||[],video_url:E.video_url||null};
+  let r=await sb.from("imoveis").upsert(R);if(r.error)throw r.error;
+  r=await sb.from("imovel_fotos").delete().eq("imovel_id",id);if(r.error)throw r.error;
+  if(fotos.length){r=await sb.from("imovel_fotos").insert(fotos.map((f,k)=>({imovel_id:id,caminho:f.caminho,url:f.url,ordem:k})));if(r.error)throw r.error}
+  if(removidas.length)await sb.storage.from(B).remove(removidas);
+  livre();toast(st=="publicado"?"Imóvel salvo e publicado no site!":"Imóvel salvo!");listar()
+ }catch(x){livre();console.error(x);toast("Não foi possível salvar. Verifique a internet e tente de novo.",0)}}
+
+sb.auth.getSession().then(({data:{session}})=>session?entrar():login());
+</script></body></html>
